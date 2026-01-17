@@ -1,0 +1,37 @@
+name: CI-CD Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: make install
+
+      - name: Lint code
+        run: make lint
+
+      - name: Run tests
+        run: make test
+
+      # Uncomment this block when you want to build Docker image
+      #- name: Build Docker image
+      #  run: docker build -t bi-genai:latest .
+
+      # Uncomment this block when you want to run Docker container
+      #- name: Run Docker container
+      #  run: docker run --rm -p 8000:8000 bi-genai:latest

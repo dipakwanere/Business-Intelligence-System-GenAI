@@ -1,0 +1,29 @@
+version: "3.9"
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: bi_genai_api
+    ports:
+      - "8000:8000"
+    environment:
+      - ENV_FILE=.env
+    volumes:
+      - ./:/app
+    command: >
+      uvicorn intelli_ai.api.app:app --host 0.0.0.0 --port 8000 --reload
+    depends_on:
+      - mlflow
+
+  mlflow:
+    image: python:3.13-slim
+    container_name: bi_genai_mlflow
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./mlruns:/mlruns
+    working_dir: /mlruns
+    command: >
+      mlflow ui --host 0.0.0.0 --port 5000

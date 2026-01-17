@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "intelli-ai"
+version = "0.0.1"
+description = "Business Intelligence System powered by GenAI"
+requires-python = ">=3.10"
+
+authors = [
+  { name = "Dipak Wanere" }
+]
+
+dependencies = [
+  "numpy",
+  "pandas",
+  "scikit-learn",
+  "sentence-transformers",
+  "faiss-cpu",
+  "pydantic",
+  "fastapi",
+  "uvicorn",
+  "python-dotenv",
+  "langchain",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

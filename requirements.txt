@@ -1,0 +1,54 @@
+# requirements.txt (standard, no version pins)
+
+# Core
+python-dotenv
+pydantic
+
+# LLM & GenAI
+langchain
+langchain-community
+langchain-groq
+sentence-transformers
+transformers
+
+# Vector Store
+faiss-cpu
+
+# Data Processing
+pandas
+numpy
+pypdf
+
+openpyxl
+python-docx
+#pypdf2 same as pypdf
+#fitz
+pymupdf
+
+# API
+fastapi
+uvicorn
+
+# Monitoring & Experiment Tracking
+loguru
+mlflow
+
+# Dev & Quality
+pytest
+pylint
+black
+ruff
+
+
+# Optional: Open source LLMs (local, free, or via API)
+# ollama (for local Llama 3, Mistral, etc.)
+# vllm (for fast inference)
+# llama-cpp-python (for CPU/GPU inference)
+
+# For Groq API (free tier)
+# See: https://console.groq.com/docs
+# No extra package needed, use langchain-groq or requests
+# Core
+
+
+
